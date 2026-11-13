@@ -326,7 +326,7 @@ main() {
       ;;
     attach)
       load_instance "${2:-}"
-      compose_for_instance exec agent codex
+      compose_for_instance exec agent tmux -u new-session -A -s codex -c /workspace codex
       ;;
     shell)
       load_instance "${2:-}"

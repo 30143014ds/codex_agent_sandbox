@@ -10,7 +10,7 @@ COPY --from=python_runtime /usr/local /usr/local
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-       bash ca-certificates curl findutils git jq procps ripgrep sudo tini \
+       bash ca-certificates curl findutils git jq procps ripgrep sudo tini tmux \
     && rm -rf /var/lib/apt/lists/* \
     && corepack enable \
     && npm install --global --prefix /opt/codex @openai/codex \
@@ -32,8 +32,7 @@ RUN if getent passwd "${HOST_UID}" >/dev/null 2>&1; then \
 
 ENV CODEX_HOME=/home/agent/.codex \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    TERM=xterm-256color
+    PYTHONUNBUFFERED=1
 
 RUN rm /usr/local/bin/npm
 COPY --chmod=0755 runtime/npm /usr/local/bin/npm
